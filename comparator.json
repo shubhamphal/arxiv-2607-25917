@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv260725917.hasunuma_cist_iff",
+    "Arxiv260725917.hypercube_core_affine_dichotomy",
+    "Arxiv260725917.hypercube_cist_cores_generate",
+    "Arxiv260725917.bipCayley_spanning_tree_diameter",
+    "Arxiv260725917.bipCayley_diameter_sharp",
+    "Arxiv260725917.cayleyClusterDual_cist_lift",
+    "Arxiv260725917.dualCube_cist_lift_with_structure",
+    "Arxiv260725917.dualCube_cist_of_hypercube_cist",
+    "Arxiv260725917.dualCube_cist_of_hypercube_cist_all",
+    "Arxiv260725917.iteratedDualCube_cist_lift",
+    "Arxiv260725917.dualCube_recursive_four_copy_lift",
+    "Arxiv260725917.hypercube_cist_monotone",
+    "Arxiv260725917.hypercube_syndrome_cists",
+    "Arxiv260725917.dualCube_syndrome_cists_and_unbounded",
+    "Arxiv260725917.hypercube_and_dualCube_degree_bounds",
+    "Arxiv260725917.bipartite_regular_cist_obstruction",
+    "Arxiv260725917.even_hypercube_and_dualCube_obstructions",
+    "Arxiv260725917.hypercube_ge_four_and_dualCube_ge_five_two_cists",
+    "Arxiv260725917.exact_small_cist_classification"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

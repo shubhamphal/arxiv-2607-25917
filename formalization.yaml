@@ -1,0 +1,363 @@
+version: "v0.4"
+
+project:
+  name: "arxiv-2607-25917"
+  description: >-
+    Lean 4 / Mathlib formalization of the companion paper
+    paper/arxiv_2607_25917.tex resolving Conjecture 1 (Section 5) of Mohammed
+    Lalou, Nader Mbarek, Abdallah Skender, and Olivier Togni (arXiv:2607.25917,
+    2026) on completely independent spanning trees (CISTs) in dual-cubes.
+    Proves that for every integer n >= 1 and every integer k >= 2 (and k >= 1),
+    if the n-dimensional hypercube Q_n admits k CISTs, then the
+    (n + 1)-dimensional dual-cube F_{n + 1} also admits k CISTs, with
+    quantitative XOR-translation control preserving internal-vertex fractions
+    (|I_i'| = 2^{n + 1} |I_i|) and bounding diameter by (2n + 2) D + 2n for
+    n >= 2. Establishes Hasunuma's core-and-leaf CIST characterization, an
+    affine-span dichotomy over F_2^n for dominating sets in Q_n, a sharp
+    spanning-tree diameter bound of 2n for connected bipartite Cayley graphs
+    over F_2^n, a general abelian Cayley-cluster dual-lift extending to all
+    r-fold iterated dual-cubes F_{n + 1}^{(r)}, an all-k alternating four-copy
+    recursive lift from F_m to F_{m + t} with additive diameter step 6 per
+    level, a self-contained Hamming-syndrome construction of 2^r CISTs in Q_n
+    (n >= 4 * 2^r - 3) and F_m (m >= 4 * 2^r - 2) yielding floor((m + 3) / 8)
+    CISTs for m >= 6 and 4 CISTs in F_14, general bipartite 2r-regular parity
+    obstructions (M mod r >= 2), degree ceilings, and exact small-dimension
+    classifications for Q_1 through Q_6 and F_1, F_2, F_3, and F_5.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05C05", "05C40", "68R10"]
+
+sources:
+  - title: "Lifting Completely Independent Spanning Trees from Hypercubes to Dual-Cubes"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/arxiv_2607_25917.tex"
+    relationship: "other"
+    note: "Complete affirmative proof of Conjecture 1 (Section 5) of arXiv:2607.25917 for all n >= 1 and k >= 2 (and k >= 1), together with the F_2^n affine-span dichotomy, sharp 2n bipartite Cayley spanning-tree diameter theorem, abelian Cayley-cluster and iterated dual-cube lifts, all-k alternating four-copy recursion with step 6, explicit Hamming-syndrome 2^r-CIST constructions, bipartite 2r-regular parity obstructions, and small-dimension classifications, formalized in Lean 4 with a 19-page companion AMS paper (paper/arxiv_2607_25917.tex, paper/arxiv_2607_25917.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Constructing two completely independent spanning trees in dual-cubes"
+    authors:
+      - "Mohammed Lalou"
+      - "Nader Mbarek"
+      - "Abdallah Skender"
+      - "Olivier Togni"
+    id: "https://arxiv.org/abs/2607.25917"
+    type: "paper"
+    location: "arXiv:2607.25917 (July 28, 2026; revised September 21, 2026)"
+    relationship: "background"
+    note: "Initiates the study of CISTs in dual-cubes, constructs two CISTs in F_m for all m >= 5 (Theorems 2, 3, and 4, including diameters 29 and 31 in F_5 and a four-copy recursion giving diameters 6m - 1 and 6m + 1 for m >= 6), and poses Conjecture 1 in Section 5 asking whether k CISTs in Q_n always lift to k CISTs in F_{n + 1}."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Completely independent spanning trees in the underlying graph of a line digraph"
+    authors:
+      - "Toru Hasunuma"
+    id: "https://doi.org/10.1016/S0012-365X(00)00377-0"
+    type: "paper"
+    location: "Discrete Math. 234 (2001), no. 1-3, 149-157"
+    relationship: "background"
+    note: "Introduces completely independent spanning trees and their characterization via edge-disjoint spanning trees with pairwise disjoint connected internal-vertex cores."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Fault-tolerant routing and disjoint paths in dual-cube: a new interconnection network"
+    authors:
+      - "Yamin Li"
+      - "Shietung Peng"
+    id: "https://doi.org/10.1109/ICPADS.2001.934835"
+    type: "paper"
+    location: "Proc. ICPADS 2001, IEEE, 2001, pp. 315-322"
+    relationship: "background"
+    note: "Introduces the m-dimensional dual-cube network F_m on 2^{2m - 1} vertices and its iterated dual-cube hierarchy."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "An explicit construction of two completely independent spanning trees in the four-dimensional dual-cube"
+    authors:
+      - "Jitendra Prajapati"
+    id: "https://arxiv.org/abs/2608.00900"
+    type: "paper"
+    location: "arXiv:2608.00900 (2026)"
+    relationship: "background"
+    note: "Constructs two explicit CISTs in the four-dimensional dual-cube F_4, completing the two-CIST threshold m >= 4 for dual-cubes."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete proofs of all 19 exported theorems in namespace Arxiv260725917:
+    Hasunuma's core-and-leaf CIST characterization (hasunuma_cist_iff); the
+    F_2^n affine-span dichotomy for dominating sets in Q_n and full generation
+    for CIST internal cores (hypercube_core_affine_dichotomy,
+    hypercube_cist_cores_generate); the sharp 2n spanning-tree diameter bound
+    and standard-affine-basis tightness for bipartite Cayley graphs over F_2^n
+    (bipCayley_spanning_tree_diameter, bipCayley_diameter_sharp); the general
+    abelian Cayley-cluster CIST lift, quantitative XOR-translation lift from
+    Q_n to F_{n + 1}, full affirmative resolution of Conjecture 1 for all
+    n >= 1 and k >= 2 (and all k >= 1), and inductive lift to all iterated
+    dual-cubes F_{n + 1}^{(r)} (cayleyClusterDual_cist_lift,
+    dualCube_cist_lift_with_structure, dualCube_cist_of_hypercube_cist,
+    dualCube_cist_of_hypercube_cist_all, iteratedDualCube_cist_lift); the
+    all-k alternating four-copy recursive lift from F_m to F_{m + t} with
+    additive step 6 per dimension (dualCube_recursive_four_copy_lift);
+    coordinate-doubling monotonicity and explicit Hamming-syndrome
+    constructions of 2^r CISTs in Q_n (n >= 4 * 2^r - 3) and F_m
+    (m >= 4 * 2^r - 2), linear floor((m + 3) / 8) growth, and 4 CISTs in F_14
+    (hypercube_cist_monotone, hypercube_syndrome_cists,
+    dualCube_syndrome_cists_and_unbounded); and degree ceilings, bipartite
+    2r-regular parity obstructions, two CISTs in all Q_n (n >= 4) and F_m
+    (m >= 5), and exact small-parameter classifications
+    (hypercube_and_dualCube_degree_bounds, bipartite_regular_cist_obstruction,
+    even_hypercube_and_dualCube_obstructions,
+    hypercube_ge_four_and_dualCube_ge_five_two_cists,
+    exact_small_cist_classification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind proving and verification pipeline"
+      tool_setup: >-
+        Gemini system performing proof construction, Lean 4 formalization
+        against Mathlib, kernel and axiom verification, comparator checking,
+        and AMS paper preparation.
+      scope: >-
+        XOR-translation CIST lift, F_2^n affine-span dichotomy, sharp 2n
+        bipartite Cayley spanning-tree diameter proofs, abelian Cayley-cluster
+        and iterated dual-cube lifts, all-k four-copy recursion, explicit
+        Hamming-syndrome constructions, bipartite parity obstructions, Lean 4
+        formalization in Arxiv260725917.lean, and companion exposition
+        paper/arxiv_2607_25917.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Verified statement fidelity of spanning trees, completely independent
+    spanning trees, hypercubes Q_n, dual-cubes F_m, and Conjecture 1 (Section
+    5) against arXiv:2607.25917, checked zero-sorry and standard-axiom-only
+    compilation under mathlibStandardSet linters, verified Challenge.lean
+    against Solution.lean with comparator, and checked alignment with
+    paper/arxiv_2607_25917.tex.
+
+dependencies:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  mathlib: "v4.35.0-rc2"
+
+entrypoints:
+  - path: "Arxiv260725917.lean"
+    description: >-
+      Self-contained definitions and proofs resolving Conjecture 1 of
+      arXiv:2607.25917 and establishing the quantitative XOR-translation lift,
+      F_2^n affine-span dichotomy, sharp 2n bipartite Cayley spanning-tree
+      diameter bound, abelian Cayley-cluster and iterated dual-cube lifts,
+      all-k four-copy recursive lift, Hamming-syndrome constructions, and
+      bipartite parity obstructions.
+  - path: "Challenge.lean"
+    description: >-
+      Statement-only challenge module containing all 17 public definitions and
+      inductive predicates and all 19 exported theorem signatures for
+      comparator verification.
+  - path: "Solution.lean"
+    description: >-
+      Solution module importing Arxiv260725917 for kernel-level verification
+      against Challenge.lean.
+
+alignment:
+  definitions:
+    - source: "Spanning tree predicate IsSpanningTree"
+      lean: "Arxiv260725917.IsSpanningTree"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "T <= G and T.IsTree on the full vertex set V."
+    - source: "Completely independent spanning trees IsCISTFamily"
+      lean: "Arxiv260725917.IsCISTFamily"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "k spanning trees whose pairwise paths between any distinct vertices are edge-disjoint and internally vertex-disjoint."
+    - source: "Existence of k CISTs HasCISTs"
+      lean: "Arxiv260725917.HasCISTs"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Existential predicate asserting the existence of a k-element CIST family in G."
+    - source: "Internal vertex predicate IsInternalVertex"
+      lean: "Arxiv260725917.IsInternalVertex"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Vertex having at least two distinct neighbors in T."
+    - source: "Diameter upper bound HasDiameterAtMost"
+      lean: "Arxiv260725917.HasDiameterAtMost"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Connectedness of G together with pairwise walk distance at most D."
+    - source: "Hypercube graph Q_n"
+      lean: "Arxiv260725917.hypercube"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Simple graph on Fin n -> Bool joining strings at Hamming distance 1."
+    - source: "Dual-cube graph F_m"
+      lean: "Arxiv260725917.dualCube"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Simple graph on Fin (2 * m - 1) -> Bool with class bit 2 * m - 2, class-0 flips on 0..m-2, class-1 flips on m-1..2*m-3, and cross-edges on bit 2 * m - 2."
+    - source: "Bitwise XOR bitXor"
+      lean: "Arxiv260725917.bitXor"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Coordinatewise Boolean XOR on Fin n -> Bool (addition in F_2^n)."
+    - source: "Standard basis vector bitSingle"
+      lean: "Arxiv260725917.bitSingle"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Indicator vector e_i in Fin n -> Bool."
+    - source: "XOR difference set xorDiffSet"
+      lean: "Arxiv260725917.xorDiffSet"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Set of pairwise XOR differences x + y for x, y in S."
+    - source: "XOR-generated subgroup XorSpan"
+      lean: "Arxiv260725917.XorSpan"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Inductive subgroup of F_2^n generated by a subset D."
+    - source: "Bipartite Cayley graph bipCayleyGraph"
+      lean: "Arxiv260725917.bipCayleyGraph"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Bipartite Cayley graph on Bool x (Fin n -> Bool) with connection set S."
+    - source: "Standard affine basis standardAffineBasis"
+      lean: "Arxiv260725917.standardAffineBasis"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Subset {0, e_0, ..., e_{n - 1}} of F_2^n of size n + 1."
+    - source: "Abelian Cayley-cluster dual cayleyClusterDual"
+      lean: "Arxiv260725917.cayleyClusterDual"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Two-class cluster graph over an abelian group unifying dual-cubes and iterated dual-cubes."
+    - source: "Left-translation invariance IsTranslationInvariant"
+      lean: "Arxiv260725917.IsTranslationInvariant"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Invariance of graph adjacency under left addition on an abelian group."
+    - source: "Iterated dual-cube vertex type IterDualVert"
+      lean: "Arxiv260725917.IterDualVert"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Recursive vertex type of size 2^{2^r * (n + 1) - 1} for the r-fold iterated dual-cube."
+    - source: "Iterated dual-cube graph iteratedDualCube"
+      lean: "Arxiv260725917.iteratedDualCube"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Recursive (n + r)-regular r-fold iterated dual-cube F_{n + 1}^{(r)} over Q_n."
+  statements:
+    - source: "paper/arxiv_2607_25917.tex, Lemma 2.1"
+      lean: "Arxiv260725917.hasunuma_cist_iff"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Hasunuma's equivalence between k CISTs on a graph of order at least 3 and k edge-disjoint spanning trees with pairwise disjoint connected internal-vertex cores."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.4(1)"
+      lean: "Arxiv260725917.hypercube_core_affine_dichotomy"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Every nonempty dominating set S in Q_n generates a difference subgroup of F_2^n equal either to all of F_2^n or to a codimension-1 hyperplane orthogonal to a single coordinate."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.4(2)"
+      lean: "Arxiv260725917.hypercube_cist_cores_generate"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "For every n >= 2 and every spanning tree T of Q_n, the internal-vertex core I(T) dominates Q_n and its XOR-difference set generates all of F_2^n."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.5(1)"
+      lean: "Arxiv260725917.bipCayley_spanning_tree_diameter"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "For every nonempty S in F_2^n whose XOR-difference set generates F_2^n, BipCay(F_2^n, S) is connected and admits a BFS spanning tree of diameter at most 2n."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.5(2)"
+      lean: "Arxiv260725917.bipCayley_diameter_sharp"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "For every n >= 1, the standard affine basis S = {0, e_0, ..., e_{n - 1}} generates F_2^n by XOR differences and every spanning tree of BipCay(F_2^n, S) has diameter at least 2n."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.7(1)"
+      lean: "Arxiv260725917.cayleyClusterDual_cist_lift"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "General abelian Cayley-cluster dual-lift from k CISTs of a left-translation-invariant base graph H on a finite abelian group to k CISTs of its Cayley-cluster dual."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.3"
+      lean: "Arxiv260725917.dualCube_cist_lift_with_structure"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Quantitative XOR-translation lift of k CISTs of Q_n (n >= 2) to k CISTs of F_{n + 1} with diameter at most (2n + 2) D + 2n and preserved internal-vertex fractions."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.2"
+      lean: "Arxiv260725917.dualCube_cist_of_hypercube_cist"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Affirmative resolution of Conjecture 1 of arXiv:2607.25917: for all n >= 1 and k >= 2, HasCISTs (hypercube n) k implies HasCISTs (dualCube (n + 1)) k."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.2 (all k >= 1)"
+      lean: "Arxiv260725917.dualCube_cist_of_hypercube_cist_all"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Extension of the hypercube-to-dual-cube CIST lift to all integers n >= 1 and k >= 1, including the degenerate case n = 1, k = 1."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.7(2)"
+      lean: "Arxiv260725917.iteratedDualCube_cist_lift"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Inductive lift of k CISTs from Q_n (n >= 2, k >= 1) to every r-fold iterated dual-cube F_{n + 1}^{(r)} for all r >= 0."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.6"
+      lean: "Arxiv260725917.dualCube_recursive_four_copy_lift"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "All-k alternating four-copy recursive lift of k >= 2 CISTs from F_m (m >= 2) to F_{m + t} for all t >= 1 with additive diameter growth 6 per step."
+    - source: "paper/arxiv_2607_25917.tex, Section 7 (doubling monotonicity)"
+      lean: "Arxiv260725917.hypercube_cist_monotone"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Coordinate-doubling monotonicity lifting k >= 2 CISTs from Q_n (n >= 2) to Q_{n + 1}."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.8(1)"
+      lean: "Arxiv260725917.hypercube_syndrome_cists"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Self-contained Hamming-syndrome construction of 2^r CISTs in Q_n for every r >= 1 and n >= 4 * 2^r - 3."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.8(2)"
+      lean: "Arxiv260725917.dualCube_syndrome_cists_and_unbounded"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Unconditional existence of 2^r CISTs in F_m for all r >= 1 and m >= 4 * 2^r - 2, floor((m + 3) / 8) CISTs for all m >= 6, unbounded growth, and 4 CISTs in F_14."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.9(1)"
+      lean: "Arxiv260725917.hypercube_and_dualCube_degree_bounds"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Minimum-degree upper bounds k <= n / 2 for k CISTs in Q_n (n >= 2) and k <= m / 2 for k CISTs in F_m (m >= 2)."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.9(2)"
+      lean: "Arxiv260725917.bipartite_regular_cist_obstruction"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "General parity-divisibility obstruction ruling out r CISTs in every 2r-regular bipartite graph with equal part size M satisfying r >= 2 and M mod r >= 2."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.9(2) and Table 1"
+      lean: "Arxiv260725917.even_hypercube_and_dualCube_obstructions"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Parity-divisibility obstructions for Q_{2r} (when 2^{2r - 1} mod r >= 2) and F_{2r} (when 2^{4r - 2} mod r >= 2), including Q_6 and all obstructed values in Table 1."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.9(3)"
+      lean: "Arxiv260725917.hypercube_ge_four_and_dualCube_ge_five_two_cists"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Explicit construction of two CISTs in every hypercube Q_n for n >= 4 and every dual-cube F_m for m >= 5."
+    - source: "paper/arxiv_2607_25917.tex, Theorem 1.9(3) and Table 2"
+      lean: "Arxiv260725917.exact_small_cist_classification"
+      module: "Arxiv260725917"
+      status: "exact"
+      note: "Exact CIST multiplicities for small hypercubes Q_1, Q_2, Q_3 (1) and Q_4, Q_5, Q_6 (2), and dual-cubes F_1, F_2, F_3 (1) and F_5 (2)."
